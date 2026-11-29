@@ -75,12 +75,14 @@ export function PlayArenaMedia({ compact = false }: { compact?: boolean }) {
             onClick={() => setShowVideo(true)}
             aria-label="Play PlayArena demo video"
           >
-            <img
-              src={shots[1].src}
-              alt="PlayArena demo video preview"
-              width={shots[1].width}
-              height={shots[1].height}
-            />
+            {shots[1] && (
+              <img
+                src={shots[1].src}
+                alt="PlayArena demo video preview"
+                width={shots[1].width}
+                height={shots[1].height}
+              />
+            )}
             <span className="playarena-play">
               <Play size={20} fill="currentColor" />
             </span>

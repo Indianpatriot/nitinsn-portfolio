@@ -16,7 +16,7 @@ export function ScreenGroups({ groups }: { groups: ScreenGroup[] }) {
   </section>;
 }
 
-function ScreenItem({ shot, step, onOpen }: { shot: Shot; step?: number; onOpen: () => void }) {
+function ScreenItem({ shot, step, onOpen }: { shot: Shot; step?: number | undefined; onOpen: () => void }) {
   return <figure className="screen-item">
     <button type="button" className="shot-tile" onClick={onOpen} aria-label={`Enlarge: ${shot.alt}`}>
       <img src={shot.src} alt={shot.alt} loading="lazy"/>

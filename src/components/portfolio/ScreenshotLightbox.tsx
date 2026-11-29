@@ -22,12 +22,17 @@ export function ScreenshotLightbox({ shots, index, onIndexChange }: { shots: Sho
   return <Dialog open={current !== null} onOpenChange={open => { if (!open) onIndexChange(null); }}>
     {current && index !== null && <DialogContent
       className="w-[96vw] max-w-[96vw] p-4 sm:max-w-[min(96vw,1200px)]"
-      onTouchStart={event => { touchStartX.current = event.touches[0].clientX; }}
+      onTouchStart={event => {
+        const touch = event.touches[0];
+        if (touch) touchStartX.current = touch.clientX;
+      }}
       onTouchEnd={event => {
         const startX = touchStartX.current;
         touchStartX.current = null;
         if (startX === null) return;
-        const deltaX = event.changedTouches[0].clientX - startX;
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+        const deltaX = touch.clientX - startX;
         if (Math.abs(deltaX) < SWIPE_THRESHOLD_PX) return;
         onIndexChange(deltaX < 0 ? (index + 1) % shots.length : (index - 1 + shots.length) % shots.length);
       }}

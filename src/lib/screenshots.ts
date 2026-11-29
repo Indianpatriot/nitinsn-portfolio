@@ -86,21 +86,23 @@ export const questionPaperShots: Shot[] = [
   },
 ];
 
+const [coShot, bpShot, docShot, exportShot] = questionPaperShots;
+
 export const questionPaperScreenGroups: ScreenGroup[] = [
   {
     title: 'Syllabus and Course Outcomes',
-    shots: [questionPaperShots[0]],
+    shots: coShot ? [coShot] : [],
   },
   {
     title: 'Blueprint and Question Configuration',
-    shots: [questionPaperShots[1]],
+    shots: bpShot ? [bpShot] : [],
   },
   {
     title: 'Textbook Ingestion and Chapter Selection',
-    shots: [questionPaperShots[2]],
+    shots: docShot ? [docShot] : [],
   },
   {
     title: 'Paper Export and Evaluation Scheme',
-    shots: [questionPaperShots[3]],
+    shots: exportShot ? [exportShot] : [],
   },
 ];
