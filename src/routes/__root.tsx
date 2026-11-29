@@ -78,8 +78,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Nitin S N" },
+      { property: "og:title", content: "Nitin S N | MCA Student · Software Developer" },
+      { property: "og:description", content: "Portfolio of Nitin S N, an MCA student at RVCE who builds web apps, APIs and applied ML projects such as AlgoLens. Open to any software role, internship or full-time." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "[LIVE SITE URL]" },
+      { property: "og:image", content: "[LIVE SITE URL]/og-image.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Nitin S N | MCA Student · Software Developer" },
+      { name: "twitter:description", content: "Portfolio of Nitin S N, an MCA student at RVCE who builds web apps, APIs and applied ML projects such as AlgoLens. Open to any software role, internship or full-time." },
+      { name: "twitter:image", content: "[LIVE SITE URL]/og-image.png" },
     ],
     links: [
+      {
+        rel: "canonical",
+        href: "[LIVE SITE URL]",
+      },
       {
         rel: "stylesheet",
         href: appCss,
