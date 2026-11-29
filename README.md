@@ -1,34 +1,77 @@
-# Nitin's Dev Showcase
+# Nitin S N - Developer Portfolio
 
-Build a modern, professional developer portfolio website for me according to the attached specification.
+Personal developer portfolio website showcasing full-stack applications, static code analysis tools, and local RAG projects.
 
-Links and details:
-https://github.com/Indianpatriot/
-https://www.linkedin.com/in/nitin-s-n/
-snnitin14@gmail.com
-algo-lens-viz.vercel.app(algolens)
-other projects i didnt deploy yet, i will deploy it soon and give it u at follow up prompts (hide the live demo buttons for Voyager and PlayArena)
-resume attached (NitinSN_Resume.pdf)
+- **Live URL**: [LIVE SITE URL]
 
-This project was built with [Lovable](https://lovable.dev).
+## Tech Stack
 
-**Live app**: https://nitinsn-portfolio.lovable.app
+- **Framework**: React 19, TanStack Start, TanStack Router
+- **Build Tool**: Vite 8, Nitro
+- **Styling**: Tailwind CSS, CSS Custom Properties
+- **Languages**: TypeScript, JavaScript
 
-## Build with Lovable
+## Getting Started
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/91be5a02-7c4d-45c4-a42e-0059a6cd15e8).
+### Prerequisites
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- Node.js (v18+ recommended)
+- npm
 
-## Development
+### Installation
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+```bash
+npm install
+```
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+### Local Development
+
+Start the Vite development server:
+
+```bash
 npm run dev
 ```
+
+The application runs locally at `http://localhost:8080/`.
+
+### Production Build
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+```text
+nitinsn-portfolio/
+├── public/                 # Static assets, favicon, resume, and og-image
+├── src/
+│   ├── assets/             # Project screenshots and images
+│   ├── components/
+│   │   ├── portfolio/      # Portfolio sections, visuals, chrome, and lightbox
+│   │   └── ui/             # Reusable UI primitives
+│   ├── lib/
+│   │   ├── portfolio.ts    # Portfolio project data, highlights, links, and skills
+│   │   ├── screenshots.ts  # Screenshot metadata and groupings
+│   │   └── utils.ts        # Utility functions
+│   ├── routes/             # TanStack Start file-based routes
+│   │   ├── __root.tsx      # Root layout, HTML head, and global meta tags
+│   │   ├── index.tsx       # Home page
+│   │   └── projects.$slug.tsx # Dynamic case study page
+│   ├── router.tsx          # Router configuration
+│   └── styles.css          # Global styling, theme variables, and layout
+```
+
+## Editing Content
+
+- **Portfolio Data & Skills**: Content, projects, skills, education, and social links are configured in `src/lib/portfolio.ts`.
+- **Project Screenshots**: Screenshot mappings, captions, and screen groups are configured in `src/lib/screenshots.ts`.
+- **Resume File**: The downloadable resume is stored at `public/NitinSN_Resume.pdf`.
