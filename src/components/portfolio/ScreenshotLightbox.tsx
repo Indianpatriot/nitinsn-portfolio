@@ -34,6 +34,11 @@ export function ScreenshotLightbox({ shots, index, onIndexChange }: { shots: Sho
     >
       <DialogTitle className="sr-only">Screenshot {index + 1} of {shots.length}</DialogTitle>
       <img src={current.src} alt={current.alt} className="shot-lightbox-img"/>
+      {current.caption && (
+        <p className="mt-2 text-center text-xs text-muted-foreground max-w-xl mx-auto">
+          {current.caption}
+        </p>
+      )}
       <div className="shot-lightbox-controls">
         <button type="button" onClick={() => onIndexChange((index - 1 + shots.length) % shots.length)} aria-label="Previous screenshot"><ChevronLeft size={18}/></button>
         <span>{index + 1} / {shots.length}</span>

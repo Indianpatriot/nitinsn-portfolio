@@ -6,6 +6,10 @@ import voyagerLogin from '@/assets/images/voyager/voyager-login.jpeg';
 import voyagerAddBus from '@/assets/images/voyager/voyager-add-bus.jpeg';
 import voyagerPickupDrop from '@/assets/images/voyager/voyager-pickup-drop.jpeg';
 import voyagerMyBuses from '@/assets/images/voyager/voyager-my-buses.jpeg';
+import qpCourseOutcomes from '@/assets/images/question-paper/01-course-learning-outcomes.jpg';
+import qpBlueprint from '@/assets/images/question-paper/02-blueprint-configuration.jpg';
+import qpDocIngestion from '@/assets/images/question-paper/03-document-ingestion-chapters.jpg';
+import qpExportPaper from '@/assets/images/question-paper/04-export-formatted-paper.jpg';
 
 export type Shot = { src: string; alt: string; caption?: string };
 export type ScreenGroup = { title: string; numbered?: boolean; shots: Shot[] };
@@ -57,4 +61,46 @@ export const voyagerScreenGroups: ScreenGroup[] = [
   { title: 'Authentication and roles', shots: [login] },
   { title: 'Passenger booking flow', shots: [landing] },
   { title: 'Bus owner workflow', numbered: true, shots: [myBuses, addBus, pickupDrop] },
+];
+
+export const questionPaperShots: Shot[] = [
+  {
+    src: qpCourseOutcomes,
+    alt: "Course and Learning Outcomes definition interface showing syllabus upload, scheme parsing, and CO mappings for DevOps topics",
+    caption: 'Course / Learning Outcomes: Upload syllabus scheme or paste directly to parse COs and unit modules.',
+  },
+  {
+    src: qpBlueprint,
+    alt: "Question Paper Blueprint interface configuring exam presets, marks per sub-question, unit allocation, and Bloom's Taxonomy weightages",
+    caption: "Question Paper Blueprint: Configure 50 or 100-mark presets, sub-question structure, and live mark balancing across units.",
+  },
+  {
+    src: qpDocIngestion,
+    alt: "Document Ingestion and Chapter Selection interface showing 3 uploaded textbook PDFs parsed into chunks with chapter checkboxes",
+    caption: 'Document Ingestion: Upload multiple textbooks, view extracted text chunks, and select target chapters.',
+  },
+  {
+    src: qpExportPaper,
+    alt: "Export Formatted Question Paper interface with options for marking schemes, model answers, faculty master, and student copy downloads",
+    caption: 'Export Formatted Paper: Generate exam-ready student copies and comprehensive faculty master copies with model answers and evaluation schemes.',
+  },
+];
+
+export const questionPaperScreenGroups: ScreenGroup[] = [
+  {
+    title: 'Syllabus and Course Outcomes',
+    shots: [questionPaperShots[0]],
+  },
+  {
+    title: 'Blueprint and Question Configuration',
+    shots: [questionPaperShots[1]],
+  },
+  {
+    title: 'Textbook Ingestion and Chapter Selection',
+    shots: [questionPaperShots[2]],
+  },
+  {
+    title: 'Paper Export and Evaluation Scheme',
+    shots: [questionPaperShots[3]],
+  },
 ];

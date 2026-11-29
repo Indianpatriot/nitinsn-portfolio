@@ -1,4 +1,4 @@
-import { voyagerScreenGroups, type ScreenGroup } from '@/lib/screenshots';
+import { voyagerScreenGroups, questionPaperScreenGroups, type ScreenGroup } from '@/lib/screenshots';
 
 export const links = {
   github: 'https://github.com/Indianpatriot/',
@@ -20,7 +20,7 @@ export type Project = {
   results: string[];
   github?: string;
   demo?: string;
-  visual: 'voyager' | 'playarena' | 'algolens';
+  visual: 'voyager' | 'playarena' | 'algolens' | 'question-paper-generator';
   sections: CaseSection[];
   screenGroups?: ScreenGroup[];
 };
@@ -80,6 +80,52 @@ export const projects: Project[] = [
       { title: 'What I Learned', body: 'A booking experience depends on consistent data and clear state changes as much as a usable discovery interface.' },
     ],
   },
+  {
+    slug: 'question-paper-generator',
+    name: 'Question Paper Generator',
+    subtitle: 'Local RAG system for textbook-based exam papers',
+    category: 'PYTHON · LOCAL RAG · TEAM PROJECT',
+    problem: "Problem: Setting a balanced question paper from textbooks by hand is slow and hard to keep aligned with Course Outcomes and Bloom's levels. Solution: A fully local RAG system that reads uploaded textbooks and generates a paper with a Course Outcome (CO) and Bloom's Taxonomy (BT) level for every question.",
+    description: 'Team project (3 members). Upload one or more textbooks (and optionally a syllabus), choose the marks and distribution, and the app generates a complete question paper with model answers. It runs entirely on a local LLM, so it has zero API cost.',
+    stack: ['Python', 'Streamlit', 'Ollama', 'Llama 3.1', 'PyMuPDF', 'RAG', 'pytest'],
+    features: ["Local LLM", "CO and Bloom's mapping", 'Model answers', 'Multi-textbook input'],
+    results: [
+      'Runs fully offline with a local Llama 3.1 8B model through Ollama, with no paid APIs',
+      "Every question is tagged with a CO and a Bloom's level, with configurable BT and CO weightage",
+      'Presets for 50-mark and 100-mark papers, with model answers for every question',
+      'Accepts multiple textbooks and an optional syllabus for more precise papers',
+      'pytest test suite for the generation logic',
+    ],
+    github: 'https://github.com/Indianpatriot/internship',
+    visual: 'question-paper-generator',
+    screenGroups: questionPaperScreenGroups,
+    sections: [
+      {
+        title: 'Overview',
+        body: 'A local RAG system built as a 3-member team project that enables instructors to generate complete, balanced question papers with model answers directly from uploaded textbooks and optional syllabi without incurring API costs.',
+      },
+      {
+        title: 'Problem',
+        body: "Setting a balanced question paper from textbooks by hand is slow and hard to keep aligned with Course Outcomes and Bloom's levels.",
+      },
+      {
+        title: 'How It Works',
+        body: "Upload and parse the PDFs with PyMuPDF, retrieve the relevant text, prompt the local LLM through Ollama, and produce a structured paper with Course Outcome (CO) and Bloom's Taxonomy (BT) level per question.",
+      },
+      {
+        title: 'Features',
+        body: "Upload one or more textbooks (and optionally a syllabus), choose mark presets (50-mark and 100-mark) and weightage distribution, tag every question with CO and BT levels, and generate model answers with test suite coverage.",
+      },
+      {
+        title: 'Tech Stack',
+        body: 'Python, Streamlit, Ollama, Llama 3.1 8B, PyMuPDF, RAG, and pytest.',
+      },
+      {
+        title: 'My Contribution',
+        body: 'Contributed as part of a 3-member team to build the local RAG pipeline, textbook parsing, prompt workflow with Ollama, and automated testing with pytest.',
+      },
+    ],
+  },
 ];
 
 export const otherProjects = [
@@ -96,8 +142,8 @@ export const smallerProjects = [
 
 export const skills = [
   { title: 'Primary / Hands-on', items: ['Python', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'Express.js', 'FastAPI', 'MySQL', 'PostgreSQL', 'SQL', 'Git'] },
-  { title: 'Working Knowledge', items: ['Java', 'Supabase', 'scikit-learn', 'Machine Learning', 'AST-based analysis', 'C++', 'Tailwind CSS', 'HTML', 'CSS', 'NumPy', 'Matplotlib', 'Pandas', 'GitHub', 'VS Code', 'Linux', 'Postman'] },
-  { title: 'Familiarity / Exploring', items: ['AWS', 'Docker', 'CI/CD', 'RAG', 'Vector Databases', 'LLM APIs'] },
+  { title: 'Working Knowledge', items: ['Java', 'Streamlit', 'Ollama', 'PyMuPDF', 'RAG', 'Supabase', 'scikit-learn', 'Machine Learning', 'AST-based analysis', 'C++', 'Tailwind CSS', 'HTML', 'CSS', 'NumPy', 'Matplotlib', 'Pandas', 'GitHub', 'VS Code', 'Linux', 'Postman'] },
+  { title: 'Familiarity / Exploring', items: ['AWS', 'Docker', 'CI/CD', 'Vector Databases', 'LLM APIs'] },
 ];
 
 export const certifications = [
